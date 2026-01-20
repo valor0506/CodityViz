@@ -26,7 +26,7 @@ class Visualization(models.Model):
     category = models.ForeignKey(
         Category,
         on_delete=models.CASCADE,
-        related_name="visualizations",  # reverse access: category.visualizations.all() [web:105]
+        related_name="visualizations", 
     )
 
     leetcode_id = models.CharField(max_length=20, blank=True)
