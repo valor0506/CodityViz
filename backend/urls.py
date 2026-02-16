@@ -21,8 +21,17 @@ from django.shortcuts import render
 def landing(request):
     return render(request, 'catalog/codityviz-html.html')
 
+def choose_your_pattern(request):
+    return render(request, 'catalog/dsa_question_modernized.html')
+
+# def learn_patterns(request):
+#     return render(request, "catalog/learn_patterns.html")
+
 urlpatterns = [
     path('',landing),
     path('admin/', admin.site.urls),
     path("api/",include("catalog.urls")),
+    path("pattern/",choose_your_pattern,name="choose_your_pattern")
+    # path("learn-patterns/", learn_patterns, name="learn_patterns"),
+
 ]

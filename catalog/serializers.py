@@ -2,14 +2,14 @@ from rest_framework import serializers
 from .models import Category, Visualization
 
 class CategorySerializer(serializers.ModelSerializer):
-    #converts Catergory model <-> JSON
+    #dei punda intha class uh,converts Catergory model <-> JSON
     class Meta:
         model = Category
         fields = ['id', 'name', 'slug', 'description']
 
 class VisualizationSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
-    #converts Visualization model <-> JSON
+    #dei punda intha class uh,converts Visualization model <-> JSON
     category_id = serializers.PrimaryKeyRelatedField(
         queryset=Category.objects.all(),
         source="category",      # maps category_id -> category field

@@ -1,0 +1,348 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Path - CodityViz</title>
+    <link rel="stylesheet" href="{% static 'catalog/dsa_question_modernized.css' %}">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="logo">CodityViz</div>
+                <div class="nav-links">
+                    <div class="dropdown">
+                        <button class="dropdown-btn" id="dropdownBtn">
+                            Data Structures
+                            <svg class="chevron" id="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <button class="dropdown-item">Arrays</button>
+                            <button class="dropdown-item">Strings</button>
+                            <button class="dropdown-item">Linked List</button>
+                            <button class="dropdown-item">Stack</button>
+                            <button class="dropdown-item">Queue</button>
+                            <button class="dropdown-item">Hashing</button>
+                            <button class="dropdown-item">Trees</button>
+                            <button class="dropdown-item">Heaps</button>
+                            <button class="dropdown-item">Graphs</button>
+                        </div>
+                    </div>
+                    <a href="https://github.com" class="github-btn" target="_blank">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Oh!? Caught You Directly Jumping into DSA?</h2>
+                    <p class="modal-subtitle">Do you know these are <span class="gradient-text">Patterns</span>?</p>
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-yes" id="btnYes">Yes</button>
+                    <button class="modal-btn modal-btn-no" id="btnNo">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content hidden" id="mainContent">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">
+                Every DSA Question Follows a <span class="gradient-text">Pattern</span>
+            </h1>
+            <p class="hero-subtitle">
+                Patterns are the key to your success. Master the patterns, master DSA.
+            </p>
+        </section>
+
+        <!-- Pattern Cards -->
+        <section>
+            <h2 class="section-header">Choose Your Pattern</h2>
+            <div class="patterns-grid">
+                
+                <!-- Two Pointer -->
+                <div class="pattern-card pattern-purple">
+                    <div class="pattern-visual">
+                        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="50" width="20" height="20" fill="#27272a" stroke="#a855f7" stroke-width="2"/>
+                            <rect x="35" y="50" width="20" height="20" fill="#27272a" stroke="#a855f7" stroke-width="2"/>
+                            <rect x="60" y="50" width="20" height="20" fill="#27272a" stroke="#a855f7" stroke-width="2"/>
+                            <rect x="85" y="50" width="20" height="20" fill="#27272a" stroke="#a855f7" stroke-width="2"/>
+                            <circle cx="20" cy="35" r="6" fill="#a855f7"/>
+                            <line x1="20" y1="41" x2="20" y2="50" stroke="#a855f7" stroke-width="2"/>
+                            <circle cx="95" cy="35" r="6" fill="#c084fc"/>
+                            <line x1="95" y1="41" x2="95" y2="50" stroke="#c084fc" stroke-width="2"/>
+                            <path d="M 20 85 L 25 85" stroke="#a855f7" stroke-width="2" marker-end="url(#arrowPurple)"/>
+                            <path d="M 95 85 L 90 85" stroke="#c084fc" stroke-width="2" marker-end="url(#arrowCyan)"/>
+                            <defs>
+                                <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#a855f7"/>
+                                </marker>
+                                <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto">
+                                    <path d="M9,0 L9,6 L0,3 z" fill="#c084fc"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="pattern-info">
+                        <h3 class="pattern-name">Two Pointer</h3>
+                        <p class="pattern-description">Use two pointers to solve problems in O(n) time</p>
+                    </div>
+                </div>
+
+                <!-- Sliding Window -->
+                <div class="pattern-card pattern-cyan">
+                    <div class="pattern-visual">
+                        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="50" width="15" height="20" fill="#27272a" stroke="#3f3f46" stroke-width="1.5"/>
+                            <rect x="28" y="50" width="15" height="20" fill="#27272a" stroke="#3f3f46" stroke-width="1.5"/>
+                            <rect x="46" y="50" width="15" height="20" fill="#27272a" stroke="#3f3f46" stroke-width="1.5"/>
+                            <rect x="64" y="50" width="15" height="20" fill="#27272a" stroke="#3f3f46" stroke-width="1.5"/>
+                            <rect x="82" y="50" width="15" height="20" fill="#27272a" stroke="#3f3f46" stroke-width="1.5"/>
+                            <rect x="27" y="48" width="35" height="24" fill="none" stroke="#06b6d4" stroke-width="2.5" rx="3"/>
+                            <rect x="26" y="47" width="37" height="26" fill="rgba(6, 182, 212, 0.1)" rx="3"/>
+                            <path d="M 45 85 L 55 85" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrowSlide)"/>
+                            <defs>
+                                <marker id="arrowSlide" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#22d3ee"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="pattern-info">
+                        <h3 class="pattern-name">Sliding Window</h3>
+                        <p class="pattern-description">Maintain a window that slides through the array</p>
+                    </div>
+                </div>
+
+                <!-- Hashing -->
+                <div class="pattern-card pattern-green">
+                    <div class="pattern-visual">
+                        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="15" y="25" width="90" height="12" fill="#27272a" stroke="#10b981" stroke-width="2" rx="2"/>
+                            <rect x="15" y="42" width="90" height="12" fill="#27272a" stroke="#10b981" stroke-width="2" rx="2"/>
+                            <rect x="15" y="59" width="90" height="12" fill="#27272a" stroke="#10b981" stroke-width="2" rx="2"/>
+                            <rect x="15" y="76" width="90" height="12" fill="#27272a" stroke="#10b981" stroke-width="2" rx="2"/>
+                            <circle cx="30" cy="31" r="4" fill="#34d399"/>
+                            <circle cx="70" cy="48" r="4" fill="#34d399"/>
+                            <circle cx="50" cy="65" r="4" fill="#34d399"/>
+                            <text x="95" y="33" fill="#10b981" font-size="8">K:V</text>
+                            <text x="95" y="50" fill="#10b981" font-size="8">K:V</text>
+                        </svg>
+                    </div>
+                    <div class="pattern-info">
+                        <h3 class="pattern-name">Hashing</h3>
+                        <p class="pattern-description">Use hash maps for O(1) lookup and storage</p>
+                    </div>
+                </div>
+
+                <!-- Greedy -->
+                <div class="pattern-card pattern-orange">
+                    <div class="pattern-visual">
+                        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="60" cy="30" r="8" fill="#f97316" stroke="#fb923c" stroke-width="2"/>
+                            <line x1="60" y1="38" x2="40" y2="60" stroke="#3f3f46" stroke-width="2" stroke-dasharray="3,3"/>
+                            <line x1="60" y1="38" x2="60" y2="60" stroke="#f97316" stroke-width="3"/>
+                            <line x1="60" y1="38" x2="80" y2="60" stroke="#3f3f46" stroke-width="2" stroke-dasharray="3,3"/>
+                            <circle cx="40" cy="65" r="6" fill="#27272a" stroke="#3f3f46" stroke-width="2"/>
+                            <circle cx="60" cy="65" r="8" fill="#fb923c" stroke="#f97316" stroke-width="2"/>
+                            <circle cx="80" cy="65" r="6" fill="#27272a" stroke="#3f3f46" stroke-width="2"/>
+                            <path d="M 55 62 L 58 66 L 65 58" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <line x1="60" y1="73" x2="60" y2="90" stroke="#f97316" stroke-width="3"/>
+                            <circle cx="60" cy="95" r="6" fill="#fb923c"/>
+                        </svg>
+                    </div>
+                    <div class="pattern-info">
+                        <h3 class="pattern-name">Greedy Approach</h3>
+                        <p class="pattern-description">Make locally optimal choices at each step</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Data Structures -->
+        <section style="margin-top: 5rem;">
+            <h2 class="section-header">
+                Or Choose Your <span class="gradient-text">Data Structure</span>
+            </h2>
+            <div class="ds-grid">
+                
+                <!-- Arrays -->
+                <div class="ds-card">
+                    <div class="ds-visual">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="35" width="18" height="30" fill="#9333ea" rx="2"/>
+                            <rect x="31" y="25" width="18" height="40" fill="#a855f7" rx="2"/>
+                            <rect x="52" y="15" width="18" height="50" fill="#c084fc" rx="2"/>
+                            <rect x="73" y="30" width="18" height="35" fill="#d8b4fe" rx="2"/>
+                            <text x="19" y="75" fill="#a1a1aa" font-size="8" text-anchor="middle">0</text>
+                            <text x="40" y="75" fill="#a1a1aa" font-size="8" text-anchor="middle">1</text>
+                            <text x="61" y="75" fill="#a1a1aa" font-size="8" text-anchor="middle">2</text>
+                            <text x="82" y="75" fill="#a1a1aa" font-size="8" text-anchor="middle">3</text>
+                        </svg>
+                    </div>
+                    <div class="ds-info">
+                        <h3 class="ds-name">Arrays</h3>
+                        <span class="ds-badge">O(1) access</span>
+                    </div>
+                </div>
+
+                <!-- Strings -->
+                <div class="ds-card">
+                    <div class="ds-visual">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="15" y="35" width="14" height="20" fill="#06b6d4" rx="2"/>
+                            <rect x="32" y="35" width="14" height="20" fill="#0891b2" rx="2"/>
+                            <rect x="49" y="35" width="14" height="20" fill="#06b6d4" rx="2"/>
+                            <rect x="66" y="35" width="14" height="20" fill="#0891b2" rx="2"/>
+                            <text x="22" y="49" fill="#fff" font-size="12" font-family="monospace" text-anchor="middle">H</text>
+                            <text x="39" y="49" fill="#fff" font-size="12" font-family="monospace" text-anchor="middle">E</text>
+                            <text x="56" y="49" fill="#fff" font-size="12" font-family="monospace" text-anchor="middle">L</text>
+                            <text x="73" y="49" fill="#fff" font-size="12" font-family="monospace" text-anchor="middle">O</text>
+                            <text x="8" y="49" fill="#22d3ee" font-size="16" font-family="monospace">"</text>
+                            <text x="85" y="49" fill="#22d3ee" font-size="16" font-family="monospace">"</text>
+                        </svg>
+                    </div>
+                    <div class="ds-info">
+                        <h3 class="ds-name">Strings</h3>
+                        <span class="ds-badge">Immutable</span>
+                    </div>
+                </div>
+
+                <!-- Linked List -->
+                <div class="ds-card">
+                    <div class="ds-visual">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="38" width="18" height="18" fill="#f97316" stroke="#fb923c" stroke-width="2" rx="3"/>
+                            <rect x="40" y="38" width="18" height="18" fill="#f97316" stroke="#fb923c" stroke-width="2" rx="3"/>
+                            <rect x="70" y="38" width="18" height="18" fill="#f97316" stroke="#fb923c" stroke-width="2" rx="3"/>
+                            <path d="M 28 47 L 38 47" stroke="#fb923c" stroke-width="2" marker-end="url(#arrowLL)"/>
+                            <path d="M 58 47 L 68 47" stroke="#fb923c" stroke-width="2" marker-end="url(#arrowLL)"/>
+                            <line x1="88" y1="42" x2="92" y2="52" stroke="#fb923c" stroke-width="2"/>
+                            <line x1="88" y1="52" x2="92" y2="42" stroke="#fb923c" stroke-width="2"/>
+                            <defs>
+                                <marker id="arrowLL" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#fb923c"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="ds-info">
+                        <h3 class="ds-name">Linked List</h3>
+                        <span class="ds-badge">Dynamic size</span>
+                    </div>
+                </div>
+
+                <!-- Stack -->
+                <div class="ds-card">
+                    <div class="ds-visual">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="30" y="55" width="40" height="12" fill="#27272a" stroke="#52525b" stroke-width="2" rx="2"/>
+                            <rect x="30" y="40" width="40" height="12" fill="#27272a" stroke="#52525b" stroke-width="2" rx="2"/>
+                            <rect x="30" y="25" width="40" height="12" fill="#10b981" stroke="#34d399" stroke-width="2" rx="2"/>
+                            <path d="M 50 15 L 50 23" stroke="#34d399" stroke-width="2" marker-end="url(#arrowStack)"/>
+                            <text x="50" y="13" fill="#34d399" font-size="8" text-anchor="middle">PUSH</text>
+                            <defs>
+                                <marker id="arrowStack" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#34d399"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="ds-info">
+                        <h3 class="ds-name">Stack</h3>
+                        <span class="ds-badge">LIFO</span>
+                    </div>
+                </div>
+
+                <!-- Queue -->
+                <div class="ds-card">
+                    <div class="ds-visual">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="40" width="18" height="18" fill="#27272a" stroke="#52525b" stroke-width="2" rx="2"/>
+                            <rect x="32" y="40" width="18" height="18" fill="#27272a" stroke="#52525b" stroke-width="2" rx="2"/>
+                            <rect x="54" y="40" width="18" height="18" fill="#22d3ee" stroke="#06b6d4" stroke-width="2" rx="2"/>
+                            <path d="M 4 49 L 8 49" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowQueue)"/>
+                            <path d="M 73 49 L 77 49" stroke="#f87171" stroke-width="2" marker-end="url(#arrowDequeue)"/>
+                            <defs>
+                                <marker id="arrowQueue" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#22d3ee"/>
+                                </marker>
+                                <marker id="arrowDequeue" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#f87171"/>
+                                </marker>
+                            </defs>
+                            <text x="7" y="35" fill="#22d3ee" font-size="7">IN</text>
+                            <text x="73" y="35" fill="#f87171" font-size="7">OUT</text>
+                        </svg>
+                    </div>
+                    <div class="ds-info">
+                        <h3 class="ds-name">Queue</h3>
+                        <span class="ds-badge">FIFO</span>
+                    </div>
+                </div>
+
+                <!-- Matrices -->
+                <div class="ds-card">
+                    <div class="ds-visual">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="30" y="25" width="12" height="12" fill="#9333ea" rx="1"/>
+                            <rect x="44" y="25" width="12" height="12" fill="#a855f7" rx="1"/>
+                            <rect x="58" y="25" width="12" height="12" fill="#c084fc" rx="1"/>
+                            <rect x="30" y="39" width="12" height="12" fill="#a855f7" rx="1"/>
+                            <rect x="44" y="39" width="12" height="12" fill="#c084fc" rx="1"/>
+                            <rect x="58" y="39" width="12" height="12" fill="#d8b4fe" rx="1"/>
+                            <rect x="30" y="53" width="12" height="12" fill="#c084fc" rx="1"/>
+                            <rect x="44" y="53" width="12" height="12" fill="#d8b4fe" rx="1"/>
+                            <rect x="58" y="53" width="12" height="12" fill="#e9d5ff" rx="1"/>
+                            <path d="M 26 23 L 24 23 L 24 67 L 26 67" stroke="#9333ea" stroke-width="2" fill="none"/>
+                            <path d="M 74 23 L 76 23 L 76 67 L 74 67" stroke="#9333ea" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="ds-info">
+                        <h3 class="ds-name">Matrices</h3>
+                        <span class="ds-badge">2D Arrays</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer hidden" id="footer">
+        <p>© 2024 CodityViz. Built by students, for students.</p>
+    </footer>
+
+    <script src="{% static 'catalog/dsa_question_modernized.js' %}"></script>
+</body>
+</html>
