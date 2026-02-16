@@ -29,7 +29,7 @@ class Visualization(models.Model):
         related_name="visualizations", 
     )
 
-    leetcode_id = models.CharField(max_length=20, blank=True)
+    leetcode_id = models.IntegerField(null=True, blank=True)
     difficulty = models.CharField(max_length=10, choices=DIFFICULTY_CHOICES, default="medium")
     pattern = models.CharField(max_length=100, blank=True)
 
@@ -38,9 +38,11 @@ class Visualization(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    study_order = models.PositiveIntegerField(default=0)
+
 
     class Meta:
-        ordering = ["category__name", "title"]
+        ordering = ["category__name","study_order", "title"]
 
     def __str__(self):
         return self.title

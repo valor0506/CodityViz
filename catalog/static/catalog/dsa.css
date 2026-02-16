@@ -1,0 +1,29 @@
+/* static/catalog/dsa.css */
+body {
+  font-family: system-ui, sans-serif;
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+.card-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+}
+
+.card {
+  min-width: 220px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem;
+  background: #111;
+  color: #eee;
+}
+
+.badge.easy { color: #00ff9c; }
+.badge.medium { color: #ffd166; }
+.badge.hard { color: #ff5c5c; }
+

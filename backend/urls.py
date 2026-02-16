@@ -17,12 +17,14 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include
 from django.shortcuts import render
+from catalog.views import dsa_page
 
 def landing(request):
     return render(request, 'catalog/codityviz-html.html')
 
 urlpatterns = [
     path('',landing),
-    path('admin/', admin.site.urls),
-    path("api/",include("catalog.urls")),
+    path('api/', include("catalog.urls")),
+    path("dsa/", dsa_page, name="dsa_page"),
+    path("admin/", admin.site.urls), 
 ]
